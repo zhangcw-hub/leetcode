@@ -1,6 +1,6 @@
 package meituanACM.acm0406;
 
-import leetcode.L994.L2.Solution;
+import leetcode.L2.Solution;
 
 import java.util.ArrayList;
 import java.util.Arrays;
