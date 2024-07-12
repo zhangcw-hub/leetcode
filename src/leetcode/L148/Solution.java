@@ -1,5 +1,8 @@
 package leetcode.L148;
 
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
 class ListNode {
     int val;
     ListNode next;
@@ -34,6 +37,33 @@ public class Solution {
                 findInsPrev.next=tmp;
             }
         }
+        return dummy.next;
+    }
+
+    public ListNode sortList1(ListNode head) {
+        //找到逆序的，然后遍历到lastSorted,找地方插入
+        if (head == null) {
+            return null;
+        }
+        ListNode dummy = new ListNode(0, null);
+        PriorityQueue<ListNode> pq = new PriorityQueue<ListNode>(new Comparator<ListNode>() {
+            @Override
+            public int compare(ListNode o1, ListNode o2) {
+                return o1.val-o2.val;
+            }
+        });
+        while (head != null) {
+            pq.add(head);
+            head = head.next;
+        }
+        ListNode curr = null;
+        ListNode prev = dummy;
+        while (!pq.isEmpty()) {
+            curr = pq.poll();
+            prev.next = curr;
+            prev = curr;
+        }
+        curr.next = null;
         return dummy.next;
     }
 

@@ -1,48 +1,31 @@
 package leetcode.Leetcode56;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
 class Solution {
     public int[][] merge(int[][] intervals) {
-        int intervalsLen = intervals.length;
-        int[] tmp = new int[]{};
-        boolean flag = false;
-        for (int i = 0; i < intervalsLen - 1; i++) {
-            for (int j = 0; j < intervalsLen - 1 - i; j++) {
-                if (intervals[j][0] > intervals[j + 1][0]) {
-                    tmp = intervals[j];
-                    flag = true;
-                    intervals[j] = intervals[j + 1];
-                    intervals[j + 1] = tmp;
-                }
+        if (intervals.length == 0) {
+            return new int[0][2];
+        }
+        Arrays.sort(intervals, new Comparator<int[]>() {
+            public int compare(int[] interval1, int[] interval2) {
+                return interval1[0] - interval2[0];
             }
-            if (!flag) {
-                break;
+        });
+        List<int[]> merged = new ArrayList<int[]>();
+        for (int i = 0; i < intervals.length; ++i) {
+            int L = intervals[i][0], R = intervals[i][1];
+            if (merged.size() == 0 || merged.get(merged.size() - 1)[1] < L) {
+                merged.add(new int[]{L, R});
             } else {
-                flag = false;
+                merged.get(merged.size() - 1)[1] = Math.max(merged.get(merged.size() - 1)[1], R);
             }
         }
-        //System.out.println(intervals);
-        //排序完成后，位置合并，
-        //对于两个可以合并的，右末大于等于左始，找到两个右末中较大的作为新的右末，
-        //无法合并的就是右末小于左始
-        int[][] ans = new int[intervalsLen][];
-        int lNum = intervals[0][0];
-        int rNum = intervals[0][1];
-        int k=0;
-        for (int i = 1; i < intervalsLen; i++) {
-            //能合并
-            if (rNum>=intervals[i][0]) {
-                rNum = Math.max(rNum, intervals[i][1]);
-            }else {//无法合并，新建数组添加到ans中
-                int[] currAns=new int[]{lNum,rNum};
-                ans[k] = currAns;
-                lNum = intervals[i][0];
-                rNum = intervals[i][1];
-            }
-        }
-        //太复杂！
-        return new int[][]{};
+        return merged.toArray(new int[merged.size()][2]);
     }
-
     public static void main(String[] args) {
         Solution solution = new Solution();
         solution.merge(new int[][]{{15,18},{1,3},{2,6},{8,10}});

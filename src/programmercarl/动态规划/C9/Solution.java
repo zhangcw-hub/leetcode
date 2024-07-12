@@ -1,7 +1,7 @@
 package programmercarl.动态规划.C9;
 
 class Solution {
-    public int numTrees(int n) {
+    public static int numTrees(int n) {
         int[] dp = new int[n + 1];
         dp[0] = 1;
         dp[1] = 1;
@@ -11,5 +11,10 @@ class Solution {
             }
         }
         return dp[n];
+    }
+
+    public static void main(String[] args) {
+        int val=numTrees(2);
+        System.out.printf(String.valueOf(val));
     }
 }

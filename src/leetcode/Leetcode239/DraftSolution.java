@@ -11,8 +11,8 @@ class DraftSolution {
             @Override
             public int compare(int[] o1, int[] o2) {
                 //二元组o1,o2保存的是新进入滑动窗口的值，第一个是值，第二个是位置，queue进入队列默认队尾是最小的值
-                //如果第二个值大，那么交换，否则不交换
-                return o1[0]>o2[0]?o2[0]-o1[0]:o2[1]-o1[1];
+                //值不相等，比较值，值相等比较Index,index大的在前面，其实第二个没什么区别，第一个保证是大顶堆。
+                return o1[0]!=o2[0]?o2[0]-o1[0]:o2[1]-o1[1];
             }
         });
         for (int i = 0; i < k; ++i) {

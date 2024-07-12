@@ -29,7 +29,7 @@ class Solution {
             //每次增加了，检查一下是否覆盖
             if (check()) {
                 //若为true，再收缩
-                while (check()&&j<=i) {
+                while (check()&&j<=i) {//一直检查，一直收缩
                     Character jCharacter = s.charAt(j);
                     sMap.put(jCharacter,sMap.get(jCharacter) - 1);
                     j++;
@@ -49,6 +49,7 @@ class Solution {
     }
 
     public Boolean check() {
+        //遍历tMap，判断是否都够用
         Iterator iterator=tMap.entrySet().iterator();
         while (iterator.hasNext()) {
             Map.Entry entry = (Map.Entry) iterator.next();
@@ -58,6 +59,7 @@ class Solution {
                 return false;
             }
         }
+
         return true;
     }
 
