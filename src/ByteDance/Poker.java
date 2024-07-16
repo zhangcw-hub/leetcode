@@ -9,7 +9,7 @@ package ByteDance;
  */
 import java.util.LinkedList;
 import java.util.Scanner;
-public class Main {
+public class Poker {
 
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
