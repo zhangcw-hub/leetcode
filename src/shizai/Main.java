@@ -13,28 +13,54 @@ public class Main {
         }
     }*/
 
+    //每只猴子轮流吃
+
+    private static int bananas=100;
+
+    private static int turn=0;
+
+    private static Object lock=new Object();
+
     public static void main(String[] args) {
-        int peachs=100;
-        int monkey1=0,monkey2=0,monkey3=0;
-        while (peachs > 0) {
-            int monkey1EatNum=eat();
-            peachs-=eat();
-            peachs-=eat();
-            peachs-=eat();
-        }
-        System.out.println(monkey1);
-        System.out.println(monkey2);
-        System.out.println(monkey3);
+        Thread t1=new Thread(()->alterEat(0));
+        Thread t2=new Thread(()->alterEat(1));
+        Thread t3=new Thread(()->alterEat(2));
+        t1.start();
+        t2.start();
+        t3.start();
     }
 
-    public static int eat() {
-        double random= Math.random();
-        if (random*3 <=1 ) {
-            return 1;
-        }else if (random*3 <=2){
-            return 2;
-        }else{
-            return 3;
+    private static void alterEat(int offset) {
+        int eatTotalNum=0;
+        while (bananas>0) {
+            synchronized (lock) {
+                //香蕉要够吃
+                while (turn%3!=offset) {//需要多次检查这个条件
+                    try {
+                        lock.wait();
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                if(bananas>0&&turn%3==offset) {//够吃
+                    int eatNum=generateEatNum();
+                    bananas-=eatNum;
+                    eatTotalNum+=eatNum;
+                    if(bananas<0) {
+                        bananas+=eatNum;
+                        eatTotalNum-=eatNum;
+                    }
+                    turn++;
+                    lock.notifyAll();
+                }
+            }
+            System.out.println(Thread.currentThread().getName()+" "+eatTotalNum);
         }
     }
+
+    private static int generateEatNum() {
+        int val = (int) (Math.random() * 2 + 1);
+        return val;
+    }
+
 }
