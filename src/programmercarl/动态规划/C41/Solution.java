@@ -9,7 +9,7 @@ class Solution {
         for (int i = 1; i < nums.length; i++) {
             //对于每个i，从0到i-1,判断是否递增的，是就去较大值
             for (int j = 0; j < i; j++) {
-                if(nums[i]>nums[j]){
+                if(nums[i]>nums[j]){//挨个检测会漏掉
                     dp[i]=Math.max(dp[i],dp[j]+1);//因为满足了要加进去，不然就是dp[i]
                 }
             }
@@ -22,6 +22,9 @@ class Solution {
     }
 
     public static void main(String[] args) {
-        lengthOfLIS(new int[]{1,3,6,7,9,4,10,5,6});
+        int length = lengthOfLIS(new int[]{10, 9, 2, 5, 3, 7, 101, 18});
+        System.out.println(length);
     }
+
+
 }

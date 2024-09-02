@@ -25,7 +25,7 @@ public class AlternatePriting {
                 if (currentNum <= 100) {
                     System.out.println("Thread" + (isOdd ? "Odd" : "Even") + ":" + currentNum);
                     currentNum++;
-//                    lock.notifyAll();
+                    lock.notifyAll();
                 }
             }
         }
