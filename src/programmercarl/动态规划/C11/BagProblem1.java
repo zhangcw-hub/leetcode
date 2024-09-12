@@ -16,13 +16,27 @@ public class BagProblem1 {
      */
     public static void testWeightBagProblem(int[] weight, int[] value, int bagSize){
 
-        // 创建dp数组 容量为i的背包能包含物品的最大价值量
+        // 创建dp数组 容量为j的背包能包含0到i-1物品的最大价值量
         int goods = weight.length;  // 获取物品的数量
         int[][] dp = new int[goods][bagSize + 1];
 
-        for (int i = 0; i < goods; i++) {
+        for (int i = 0; i < goods; i++) {}
 
+        for (int j = 0; j <= bagSize; j++) {
+            if (j>=weight[0]){
+                dp[0][j] = value[0];
+            }
         }
 
+        for (int i = 0; i < goods; i++) {
+            for (int j = 1; j < bagSize+1; j++) {
+                if (j>=weight[i]){
+                    dp[i][j] = Math.max(dp[i-1][j], dp[i-1][j-weight[i]] + value[i]);
+                }else {
+                    dp[i][j] = dp[i-1][j];
+                }
+            }
+        }
+        //dp[weight.length-1][bagSize]
     }
 }
