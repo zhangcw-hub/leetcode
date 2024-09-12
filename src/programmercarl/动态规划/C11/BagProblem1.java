@@ -20,8 +20,6 @@ public class BagProblem1 {
         int goods = weight.length;  // 获取物品的数量
         int[][] dp = new int[goods][bagSize + 1];
 
-        for (int i = 0; i < goods; i++) {}
-
         for (int j = 0; j <= bagSize; j++) {
             if (j>=weight[0]){
                 dp[0][j] = value[0];
