@@ -1,5 +1,8 @@
 package JUC.轮流打印1_100;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class PrintABCUsingWaitNotify {
 
     private int state;
@@ -21,6 +24,7 @@ public class PrintABCUsingWaitNotify {
         new Thread(() -> {
             printABC.printLetter("C", 2);
         }, "C").start();
+
     }
 
     private void printLetter(String name, int targetState) {
