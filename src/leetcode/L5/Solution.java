@@ -1,28 +1,28 @@
-//package leetcode.L5;
-//
-//class Solution {
-//    public String longestPalindrome(String s) {
-//        if (s.length() == 1 || s.length() == 0) {
-//            return s;
-//        }
-//        if (s.length() == 2 && s.charAt(0) == s.charAt(1)) {
-//            return s.substring(0, 1);
-//        }
-//        int center = 0;
-//        int resPos = 0;
-//        int resLen = 0;
-//        while (center < s.length()) {
-//
-//
-//        }
-//
-//    }
-//
-//    private boolean expandPalindrome(int center, String s) {
-//        while (center - 1 >= 0 && center + 1 < s.length()) {
-//            if (s.charAt(center - 1 == s.charAt(center + 1))) {
-//
-//            }
-//        }
-//    }
-//}
+package leetcode.L5;
+
+class Solution {
+    public String longestPalindrome(String s) {
+        if (s == null || s.length() < 1) {
+            return "";
+        }
+        int start = 0, end = 0;
+        for (int i = 0; i < s.length(); i++) {
+            int len1 = expandAroundCenter(s, i, i);
+            int len2 = expandAroundCenter(s, i, i + 1);
+            int len = Math.max(len1, len2);
+            if (len > end - start) {
+                start = i - (len - 1) / 2;
+                end = i + len / 2;
+            }
+        }
+        return s.substring(start, end + 1);
+    }
+
+    public int expandAroundCenter(String s, int left, int right) {
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+        return right-left+1;
+    }
+}
