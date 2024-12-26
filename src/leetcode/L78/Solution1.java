@@ -13,11 +13,17 @@ class Solution1 {
         return res;
     }
 
-    private void backTracing(int[] nums, int start) {
+    private void backTracing(int[] nums,int start) {
+        if (start == nums.length) {
+            return;
+        }
         res.add(new ArrayList<>(list));
-        for (int i = 0; i < nums.length; i++) {
+        for (int i = start; i < nums.length; i++) {
+            // 将当前数加入list
             list.add(nums[i]);
+            // 递归 不能重复使用当前数 因此下一轮从i+1开始
             backTracing(nums, i + 1);
+            // 回溯 回退刚刚加的数
             list.remove(list.size() - 1);
         }
     }

@@ -11,7 +11,7 @@ class Solution1 {
         }
         for (int i = 1; i < len; i++) {
             maxArr[i] = Math.max(maxArr[i - 1] * nums[i], Math.max(nums[i], minArr[i - 1] * nums[i]));
-            maxArr[i] = Math.min(maxArr[i - 1] * nums[i], Math.min(nums[i], minArr[i - 1] * nums[i]));
+            minArr[i] = Math.min(maxArr[i - 1] * nums[i], Math.min(nums[i], minArr[i - 1] * nums[i]));
         }
         int ans = maxArr[0];
         for (int i = 0; i < len; i++) {

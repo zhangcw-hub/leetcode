@@ -18,18 +18,18 @@ class Solution1 {
     }
 
     StringBuilder sb = new StringBuilder();
-
-    private void backTracking(String digits, String[] numString, int index) {
+    private void backTracking(String digits, String[] numsString, int index) {
         if (index == digits.length()) {
-            res.add(sb.toString());
+            res.add(new String(sb));
             return;
         }
-        String currStr = numString[digits.charAt(index) - '0'];
-        for (int i = 0; i < currStr.length(); i++) {
-            sb.append(currStr.charAt(i));
-            backTracking(digits, numString, index+1);
+        String currString = numsString[digits.charAt(index)-'0'];
+        for (int i = 0; i < currString.length(); i++) {
+            sb.append(currString.charAt(i));
+            backTracking(digits,numsString,index+1);
             sb.deleteCharAt(sb.length() - 1);
         }
+
     }
 
 }
