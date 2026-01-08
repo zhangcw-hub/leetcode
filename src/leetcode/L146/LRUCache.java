@@ -36,7 +36,7 @@ public class LRUCache {
         tail.prev=head;
     }
 
-    //get
+    //getk
     public int get(int key) {
         DlinkNode node = cache.get(key);
         if (node == null) {

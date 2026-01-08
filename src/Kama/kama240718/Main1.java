@@ -18,7 +18,6 @@ public class Main1 {
         int k = Integer.parseInt(s[1]);
         String ss = sc.nextLine();
 
-
         System.out.printf("00101");
     }
 }
